@@ -24,6 +24,7 @@ def get_progress(learner_id):
     return progress.get(
         learner_id,
         {
+            "activities_completed": 0,
             "attempts": 0,
             "correct": 0,
             "incorrect": 0
