@@ -1,8 +1,8 @@
 from flask import Flask, render_template, request, redirect, url_for, flash
 import logic
 
-app.secret_key = "dataman-secret"
 app = Flask(__name__)
+app.secret_key = "dataman-secret"
 
 
 @app.route("/")
