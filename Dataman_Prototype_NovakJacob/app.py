@@ -1,6 +1,7 @@
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, redirect, url_for, flash
 import logic
 
+app.secret_key = "dataman-secret"
 app = Flask(__name__)
 
 
@@ -12,14 +13,11 @@ def home():
 @app.route("/activity", methods=["GET", "POST"])
 def activity():
 
-    message = None
-
     a, operation, b, answer = logic.generate_problem()
 
     if request.method == "POST":
 
         learner = request.form.get("learner")
-
         user_answer = request.form.get("answer")
 
         if logic.submit_answer(
@@ -27,16 +25,17 @@ def activity():
             user_answer,
             answer
         ):
-            message = "Correct!"
+            flash("Correct!")
         else:
-            message = f"Incorrect! The answer was {answer}"
+            flash(f"Incorrect! The answer was {answer}")
+
+        return redirect(url_for("activity"))
 
     return render_template(
         "activity.html",
         a=a,
         operation=operation,
-        b=b,
-        message=message
+        b=b
     )
 
 
