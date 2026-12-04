@@ -1,38 +1,49 @@
 <!DOCTYPE html>
 <html>
-
 <head>
     <title>Progress Report</title>
 </head>
-
 <body>
 
-    <h1>Progress Report</h1>
-    <h2>Learner: {{ learner }}</h2>
+<h1>Progress Report</h1>
 
-    <p>
+<form method="POST">
 
-        Activities Completed:
-        {{ progress.activities_completed }}
+    <label>Learner ID:</label>
 
-    </p>
+    <input
+        type="text"
+        name="learner"
+        required
+    >
 
-    <p>
-        Attempts:
-         {{ progress.correct }}
-         
-    </p>
+    <button type="submit">
+        View Report
+    </button>
 
-    <p>
-        incorrect:
-        {{ progress.incorrect }}
+</form>
 
-    </p>
+{% if progress %}
 
-    <p>
-        <a href="/">Back to Home</a>
-    </p>
-    
+<h2>{{ learner }}</h2>
+
+<p>Activities Completed:
+{{ progress.activities_completed }}</p>
+
+<p>Attempts:
+{{ progress.attempts }}</p>
+
+<p>Correct:
+{{ progress.correct }}</p>
+
+<p>Incorrect:
+{{ progress.incorrect }}</p>
+
+{% endif %}
+
+<p>
+    <a href="/">Back to Home</a>
+</p>
+
 </body>
-
 </html>

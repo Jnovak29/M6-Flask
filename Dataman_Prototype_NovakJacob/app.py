@@ -40,18 +40,22 @@ def activity():
     )
 
 
-@app.route("/report")
+@app.route("/report", methods=["GET", "POST"])
 def report():
 
-    learner = "Sunny"
+    learner = None
+    progress = None
 
-    progress = logic.get_progress(learner)
+    if request.method == "POST":
+        learner = request.form.get("learner")
+        progress = logic.get_progress(learner)
 
     return render_template(
         "report.html",
         learner=learner,
         progress=progress
     )
+
 
 
 if __name__ == "__main__":
