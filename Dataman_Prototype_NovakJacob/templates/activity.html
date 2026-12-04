@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Answer Checker</title>
+</head>
+<body>
+
+<h1>Answer Checker</h1>
+
+<form method="POST">
+
+    <label>Learner ID:</label>
+    <input type="text" name="learner" required>
+
+    <br><br>
+
+    <p>
+        {{ a }} {{ operation }} {{ b }} = ?
+    </p>
+
+    <input type="number" name="answer" required>
+
+    <br><br>
+
+    <button type="submit">
+        Check Answer
+    </button>
+
+</form>
+
+{% if message %}
+<p><strong>{{ message }}</strong></p>
+{% endif %}
+
+<p>
+    <a href="/">Back to Home</a>
+</p>
+
+</body>
+</html>
